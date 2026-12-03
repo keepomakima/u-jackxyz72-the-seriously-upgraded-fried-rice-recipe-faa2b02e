@@ -38,8 +38,12 @@ def ensure_output_dir() -> None:
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 
-def write_entry(path: Path, text: str) -> str:
+def write_text_file(path: Path, text: str) -> None:
     path.write_text(text, encoding="utf-8")
+
+
+def write_entry(path: Path, text: str) -> str:
+    write_text_file(path, text)
     written = path.read_text(encoding="utf-8")
     assert 1 <= len(written) <= 1000, "entry must be 1-1000 characters"
     assert written.strip(), "entry must not be only whitespace"
