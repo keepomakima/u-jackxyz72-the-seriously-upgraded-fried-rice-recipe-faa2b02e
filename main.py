@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The Seriously Upgraded Fried Rice Recipe — make.fun entry v1.
+"""The Seriously Upgraded Fried Rice Recipe — make.fun entry v2.
 
 A Python program that writes ONE recipe to /output/entry.txt.
 
@@ -7,9 +7,9 @@ Stdlib only, no network, no fonts, no third-party imports: the grade
 run happens in a bare Python 3.13 image, so this program must run with
 `python3 -P -s` in a clean interpreter.
 
-v1 recipe (989 characters including trailing newline, 996 bytes):
-Elote Fried Rice — sweetcorn charred in the wok + chorizo + lime
-+ cotija (Mexican street corn meets the wok).
+v2 recipe (993 characters including trailing newline, 1000 bytes):
+Smoky Elote Fried Rice — chorizo & lime (smoky-savoury: fish sauce
+for honey, corn as a charred accent, eggs scrambled in paprika oil).
 
 Local test: MAKEFUN_OUTPUT_DIR=<dir> python3 main.py
 writes <dir>/entry.txt instead of /output/entry.txt.
@@ -18,17 +18,17 @@ writes <dir>/entry.txt instead of /output/entry.txt.
 import os
 from pathlib import Path
 
-ENTRY = """ELOTE FRIED RICE — corn, chorizo & lime
+ENTRY = """SMOKY ELOTE FRIED RICE — chorizo & lime
 For 2. 300 g cold day-old jasmine rice.
-Sauce: 1 tbsp soy, 1 tbsp lime, 1 tsp honey, 1 tsp sherry vinegar, ½ tsp smoked paprika.
-Chorizo 80 g diced. Veg: 150 g sweetcorn, 1 red pepper, 3 spring onions. Egg: 2. Aromatics: 3 garlic cloves, 1 tsp cumin.
-1. Dry-fry chorizo 3 min medium-high till its paprika oil runs; lift out, keep the oil.
-2. Same wok, ripping hot: corn in one layer, 2 min untouched till black at the edges.
-3. Garlic and cumin 30 sec, then pepper 1 min.
-4. Rice in, press flat, 2 min untouched for crust; toss, sauce round the wok edge so it hisses and caramelises, 2 min.
-5. Push aside, scramble eggs 1 min, fold in. Chorizo back, spring onion, 30 sec. Finish: 30 g cotija.
-Variations: veggie — mushrooms for chorizo, extra egg; breakfast — fried egg on top, hot sauce.
-Tips: (1) rice cold from the fridge so grains stay separate; (2) wok smoking hot, never crowd it; (3) sauce at the edge, never on top, so it glazes not steams.
+Sauce: 1 tbsp soy, 1 tbsp lime, 1 tsp fish sauce, 1 tsp sherry, ½ tsp smoked paprika.
+Chorizo 80 g diced. Veg: 100 g sweetcorn, 1 red pepper, 3 spring onions. Egg: 2. Aromatics: 3 garlic, 1 tsp cumin.
+1. Dry-fry chorizo 3 min medium-high till paprika oil runs; lift out, keep oil.
+2. Same wok, ripping hot: corn one layer, 2 min untouched till black-edged.
+3. Garlic, cumin 30 sec, then pepper 1 min.
+4. Rice in, press flat, 2 min untouched for crust; toss, sauce round the wok edge, it hisses, 2 min.
+5. Push aside, scramble eggs 1 min in paprika oil, fold in. Chorizo back, spring onion, 30 sec. Finish: 30 g cotija, 1 tsp sesame oil.
+Variations: veggie — mushrooms for chorizo, +1 egg; breakfast — egg on top, hot sauce.
+Tips: (1) rice cold from the fridge, grains stay separate; (2) wait till the wok smokes, don't stir till you hear the crackle; (3) sauce at the edge, never on top, so it glazes not steams.
 """
 
 OUTPUT_DIR = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
