@@ -34,6 +34,10 @@ Tips: (1) rice cold from the fridge, grains stay separate; (2) wait till the wok
 OUTPUT_DIR = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
 
 
+def ensure_output_dir() -> None:
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+
+
 def write_entry(path: Path, text: str) -> str:
     path.write_text(text, encoding="utf-8")
     written = path.read_text(encoding="utf-8")
@@ -43,7 +47,7 @@ def write_entry(path: Path, text: str) -> str:
 
 
 def main() -> None:
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    ensure_output_dir()
     write_entry(OUTPUT_DIR / "entry.txt", ENTRY)
 
 
